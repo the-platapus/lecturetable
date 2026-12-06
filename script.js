@@ -1,12 +1,82 @@
 const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 let initialScrollDone = false;
+let winterConfig = null; // loaded from winter_timings.json (optional)
+
+async function loadWinterConfig() {
+    try {
+        const response = await fetch('winter_timings.json');
+        if (!response.ok) throw new Error("winter_timings.json not found");
+        winterConfig = await response.json();
+    } catch (e) {
+        console.warn("Winter timings unavailable, showing timetable as-is", e);
+        winterConfig = null;
+    }
+}
+
+// "MM-DD" -> comparable number (e.g. "12-02" -> 1202)
+function monthDayValue(md) {
+    const [m, d] = md.split('-').map(Number);
+    return m * 100 + d;
+}
+
+// Winter runs from winterFrom (inclusive) up to summerFrom (exclusive), every year.
+// Handles the range wrapping over New Year (e.g. 12-02 -> 03-01).
+function isWinterSeason(now) {
+    if (!winterConfig) return false;
+    const from = monthDayValue(winterConfig.winterFrom);
+    const until = monthDayValue(winterConfig.summerFrom);
+    const today = (now.getMonth() + 1) * 100 + now.getDate();
+    return from <= until
+        ? (today >= from && today < until)
+        : (today >= from || today < until);
+}
+
+function timeToMins(t) {
+    const [h, m] = t.split(':').map(Number);
+    return h * 60 + m;
+}
+
+function minsToTime(mins) {
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+// Returns a copy of the timetable with winter offsets applied (or the original
+// timetable untouched when it isn't winter). Classes whose summer slot has no
+// entry in winter_timings.json are left as they are.
+function applyWinterTimings(timetable, now) {
+    if (!isWinterSeason(now)) return timetable;
+
+    const shifted = {};
+    Object.entries(timetable).forEach(([day, classes]) => {
+        const group = winterConfig.groups.find(g => g.days.includes(day));
+        shifted[day] = (classes || []).map(c => {
+            const slot = group && group.slots.find(s => {
+                const [sStart, sEnd] = s.summer.split('-');
+                return timeToMins(sStart) === timeToMins(c.start) && timeToMins(sEnd) === timeToMins(c.end);
+            });
+            if (!slot) {
+                if (group) console.warn(`No winter offset for ${day} ${c.start}-${c.end} (${c.subject}); left unchanged`);
+                return c;
+            }
+            return {
+                ...c,
+                start: minsToTime(timeToMins(c.start) + slot.startOffset),
+                end: minsToTime(timeToMins(c.end) + slot.endOffset)
+            };
+        });
+    });
+    return shifted;
+}
 
 async function loadTimetable() {
     try {
         const response = await fetch('timetable.json');
         if (!response.ok) throw new Error("timetable.json not found");
         const timetable = await response.json();
+        await loadWinterConfig();
         renderUI(timetable);
         
         if (!initialScrollDone) {
@@ -175,8 +245,14 @@ function renderUI(timetable) {
     const now = new Date();
     const todayName = days[now.getDay()];
 
+    // Shift to winter timings when the date falls in the winter window
+    // (checked on every render, so the switch happens on its own)
+    const winter = isWinterSeason(now);
+    timetable = applyWinterTimings(timetable, now);
+
     // Update Header Date
-    document.getElementById('date-display').textContent = `LGU · ${now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+    const dateText = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('date-display').textContent = `LGU · ${dateText}${winter ? ' · Winter timings' : ''}`;
 
     const todaysClasses = timetable[todayName] || [];
 

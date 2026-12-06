@@ -1,0 +1,31 @@
+{
+  "notice": "LGU Notification No. 536-26, dated 1 Dec 2026 - Winter Timings (1 hr 30 mins lectures)",
+  "winterFrom": "12-02",
+  "summerFrom": "03-01",
+  "groups": [
+    {
+      "name": "Monday to Thursday",
+      "days": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+      "slots": [
+        { "lecture": 1, "summer": "08:00-09:30", "startOffset":  60, "endOffset":  50, "winter": "09:00-10:20" },
+        { "lecture": 2, "summer": "09:30-11:00", "startOffset":  50, "endOffset":  40, "winter": "10:20-11:40" },
+        { "lecture": 3, "summer": "11:00-12:30", "startOffset":  40, "endOffset":  30, "winter": "11:40-13:00" },
+        { "lecture": 4, "summer": "12:30-14:00", "startOffset":  30, "endOffset":  20, "winter": "13:00-14:20" },
+        { "lecture": 5, "summer": "14:00-15:30", "startOffset":  20, "endOffset":  10, "winter": "14:20-15:40" },
+        { "lecture": 5, "summer": "14:30-16:00", "startOffset": -10, "endOffset": -20, "winter": "14:20-15:40" }
+      ]
+    },
+    {
+      "name": "Friday",
+      "days": ["Friday"],
+      "slots": [
+        { "lecture": 1, "summer": "08:00-09:30", "startOffset":   60, "endOffset":   30, "winter": "09:00-10:00" },
+        { "lecture": 2, "summer": "09:30-11:00", "startOffset":   30, "endOffset":    0, "winter": "10:00-11:00" },
+        { "lecture": 3, "summer": "11:00-12:30", "startOffset":    0, "endOffset":  -30, "winter": "11:00-12:00" },
+        { "lecture": 4, "summer": "12:30-14:00", "startOffset":  -30, "endOffset":  -60, "winter": "12:00-13:00" },
+        { "lecture": 5, "summer": "14:00-15:30", "startOffset":  -60, "endOffset":  -90, "winter": "13:00-14:00" },
+        { "lecture": 5, "summer": "14:30-16:00", "startOffset":  -90, "endOffset": -120, "winter": "13:00-14:00" }
+      ]
+    }
+  ]
+}
