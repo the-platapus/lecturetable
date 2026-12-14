@@ -246,8 +246,10 @@ function renderUI(timetable) {
     const todayName = days[now.getDay()];
 
     // Shift to winter timings when the date falls in the winter window
-    // (checked on every render, so the switch happens on its own)
+    // (checked on every render, so the switch happens on its own).
+    // The portal (normal) timings are kept for the day bar's start/end.
     const winter = isWinterSeason(now);
+    const normalTimetable = timetable;
     timetable = applyWinterTimings(timetable, now);
 
     // Update Header Date
@@ -256,8 +258,8 @@ function renderUI(timetable) {
 
     const todaysClasses = timetable[todayName] || [];
 
-    // Render Free-time & Class Timeline Bar
-    renderTimeline(timetable, todaysClasses, now);
+    // Render Free-time & Class Timeline Bar: range from normal timings, lectures as shown
+    renderTimeline(normalTimetable, todaysClasses, now);
 
     // Find Next Class
     let nextClass = null;
