@@ -10,7 +10,7 @@
     <div class="card">
         <header>
             <h1 class="title">Class Timetable</h1>
-            <p class="subtitle" id="date-display">Loading date...</p>
+            <p class="subtitle" id="date-display"><span class="sk" style="width:17em"></span></p>
         </header>
 
         <nav class="tabs">
@@ -24,19 +24,20 @@
                 <!-- Free-time & Class Timeline Bar -->
                 <div class="timeline-container" id="timeline-container">
                     <div class="timeline-header">
-                        <span class="timeline-time-label" id="timeline-start-label">--:--</span>
+                        <span class="timeline-time-label" id="timeline-start-label"><span class="sk" style="width:4.5em"></span></span>
                         <div class="timeline-legend">
                             <span class="legend-item"><span class="legend-dot free"></span>Free</span>
                             <span class="legend-item"><span class="legend-dot class"></span>Class</span>
                         </div>
-                        <span class="timeline-time-label" id="timeline-end-label">--:--</span>
+                        <span class="timeline-time-label" id="timeline-end-label"><span class="sk" style="width:4.5em"></span></span>
                     </div>
                     <div class="timeline-bar-wrapper">
                         <div class="timeline-bar" id="timeline-bar">
                             <!-- Populated by JS -->
+                            <div class="sk"></div>
                         </div>
                         <div class="timeline-arrow-track" id="timeline-arrow-track">
-                            <div class="timeline-arrow-indicator" id="timeline-arrow-indicator">
+                            <div class="timeline-arrow-indicator" id="timeline-arrow-indicator" style="opacity: 0">
                                 <div class="timeline-arrow"></div>
                                 <span class="timeline-arrow-time" id="timeline-arrow-time">--:--</span>
                             </div>
@@ -44,12 +45,30 @@
                     </div>
                 </div>
 
-                <p id="next-class-label">Loading timetable...</p>
-                <h2 id="next-class-big-time">--:--</h2>
+                <p id="next-class-label"><span class="sk" style="width:22em"></span> <span class="sk" style="width:14em"></span></p>
+                <h2 id="next-class-big-time"><span class="sk" style="width:3.4em"></span></h2>
             </div>
 
             <div class="classes-row" id="classes-row">
-                <!-- Populated by JS -->
+                <!-- Populated by JS; skeleton cards until then -->
+                <div class="class-item">
+                    <div class="subject-name"><span class="sk" style="width:10em"></span></div>
+                    <div class="class-teacher"><span class="sk" style="width:6em"></span></div>
+                    <div class="class-room"><span class="sk" style="width:5.5em"></span></div>
+                    <div class="class-time"><span class="sk" style="width:8.5em"></span></div>
+                </div>
+                <div class="class-item">
+                    <div class="subject-name"><span class="sk" style="width:8em"></span></div>
+                    <div class="class-teacher"><span class="sk" style="width:6em"></span></div>
+                    <div class="class-room"><span class="sk" style="width:5.5em"></span></div>
+                    <div class="class-time"><span class="sk" style="width:8.5em"></span></div>
+                </div>
+                <div class="class-item">
+                    <div class="subject-name"><span class="sk" style="width:9em"></span></div>
+                    <div class="class-teacher"><span class="sk" style="width:6em"></span></div>
+                    <div class="class-room"><span class="sk" style="width:5.5em"></span></div>
+                    <div class="class-time"><span class="sk" style="width:8.5em"></span></div>
+                </div>
             </div>
         </div>
 
@@ -65,6 +84,11 @@
                     </thead>
                     <tbody>
                         <!-- Populated by JS -->
+                        <tr><td>Monday</td><td><span class="full-class-pill"><span class="sk" style="width:11em"></span> <span class="sk" style="width:10em"></span></span><br><span class="full-class-pill"><span class="sk" style="width:9em"></span> <span class="sk" style="width:9.5em"></span></span><br><span class="full-class-pill"><span class="sk" style="width:10em"></span> <span class="sk" style="width:9em"></span></span></td></tr>
+                        <tr><td>Tuesday</td><td><span class="full-class-pill"><span class="sk" style="width:9.5em"></span> <span class="sk" style="width:9em"></span></span><br><span class="full-class-pill"><span class="sk" style="width:11em"></span> <span class="sk" style="width:10.5em"></span></span><br><span class="full-class-pill"><span class="sk" style="width:9em"></span> <span class="sk" style="width:8.5em"></span></span></td></tr>
+                        <tr><td>Wednesday</td><td><span class="full-class-pill"><span class="sk" style="width:10.5em"></span> <span class="sk" style="width:9em"></span></span><br><span class="full-class-pill"><span class="sk" style="width:9em"></span> <span class="sk" style="width:10em"></span></span><br><span class="full-class-pill"><span class="sk" style="width:11em"></span> <span class="sk" style="width:9.5em"></span></span></td></tr>
+                        <tr><td>Thursday</td><td><span class="full-class-pill"><span class="sk" style="width:9em"></span> <span class="sk" style="width:9.5em"></span></span><br><span class="full-class-pill"><span class="sk" style="width:10.5em"></span> <span class="sk" style="width:10em"></span></span><br><span class="full-class-pill"><span class="sk" style="width:9.5em"></span> <span class="sk" style="width:9em"></span></span></td></tr>
+                        <tr><td>Friday</td><td><span class="full-class-pill"><span class="sk" style="width:11em"></span> <span class="sk" style="width:9.5em"></span></span><br><span class="full-class-pill"><span class="sk" style="width:9em"></span> <span class="sk" style="width:8.5em"></span></span><br><span class="full-class-pill"><span class="sk" style="width:10em"></span> <span class="sk" style="width:10em"></span></span></td></tr>
                     </tbody>
                 </table>
             </div>

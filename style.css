@@ -342,3 +342,31 @@ footer a {
     color: #8ab4f8;
     text-decoration: none;
 }
+
+/* Skeleton placeholders (index.html), replaced by script.js on first render */
+.sk {
+    display: inline-block;
+    height: 0.75em;
+    max-width: 100%;
+    vertical-align: middle;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #3c4043 40%, #50545a 50%, #3c4043 60%);
+    background-size: 300% 100%;
+    animation: sk-shimmer 1.5s ease-in-out infinite;
+}
+
+.timeline-bar > .sk {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+}
+
+@keyframes sk-shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk { animation: none; }
+}
